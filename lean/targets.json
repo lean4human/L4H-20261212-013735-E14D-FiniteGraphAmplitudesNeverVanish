@@ -24,6 +24,30 @@
           "value": "该猜想将 Atiyah 对互异点构型的提问推广到由图决定的振幅，其中顶点的邻接关系决定哪些点必须互异。"
         }
       },
+      "review": {
+        "boundary_cases": "If there are no edges, the permutation of the empty dart type is unique and the products are empty, so the amplitude is one. Isolated vertices add no spinor conditions.",
+        "correspondence": {
+          "conclusion": "For each allowed graph and configuration the resulting complex amplitude is nonzero. The Lean statement takes the affirmative direction of the conjecture.",
+          "correspondence": "The target enumerates vertices and selects the increasing orientation. Equations Eight, Nine and Thirteen expand to the normalized quotient used in the target.",
+          "definitions": "Section Two defines configurations by adjacency and assigns each ordered edge a unit Pauli eigenvector. The amplitude uses source preserving permutations and an alternating pairing on each edge.",
+          "hypotheses": "Adjacent vertices occupy distinct points of real three dimensional space. On each ordered edge the spinor has unit norm and is a positive one eigenvector of the Pauli matrix of the normalized direction.",
+          "reviewer": "site-review-h8j6PhGxetRh0b-HqEyYPViUh6ovXJ1H504uF040mwU",
+          "scope": "The universal domain includes disconnected graphs and coincident nonadjacent vertices. The modulus bound, the real part bounds and the matrix inequality are separately posed questions.",
+          "source_statement": "Malkoun’s Conjecture A in Section Three on page eight states that the amplitude of every finite undirected simple graph is nowhere zero on its configuration space."
+        },
+        "dependencies": "Mathlib provides simple graph adjacency, finite permutations and products, real square root, and complex arithmetic. Section Two gives the matrix equations, normalized tensor and edge contractions.",
+        "domains": "Vertices use a finite index type, positions use three real coordinates and spinors use two complex coordinates. The quotient is a complex number.",
+        "evidence": {
+          "audit_sha256": "62084d077832aaa9ebe85e00cb78d83791a00ee70dffed44c04c411192aecea8",
+          "owner_pull_request": 3,
+          "proposal_sha256": "83724250a74f3425a52eb71227bd6dd8949dc325bb9d6e43ce457595eb0c8b2d"
+        },
+        "nonvacuity": "An injective placement along a line is permitted on every finite graph. For any permitted placement, each unit direction has a unit Pauli eigenvector of eigenvalue one.",
+        "preparer": "site-publication-1a33da11eafd036197d13f57fb689659cf370123",
+        "reviewer": "site-review-h8j6PhGxetRh0b-HqEyYPViUh6ovXJ1H504uF040mwU",
+        "source_sha256": "511fe009cde9998d32d093f330cb09029c303af64493230bd146daeb27eaa751",
+        "target_digest": "8b04f9f4f3768fe61bed4d2e8d5556824964bbf0ed4b6746750904deaa1d755d"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "1a33da11eafd036197d13f57fb689659cf370123",
         "sha256": "511fe009cde9998d32d093f330cb09029c303af64493230bd146daeb27eaa751"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b04f9f4f3768fe61bed4d2e8d5556824964bbf0ed4b6746750904deaa1d755d"
     }
   }
