@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Isolated vertices impose no inequalities. The unique empty function is an allowed placement for the graph with no vertices.",
+      "clause": "graph-configurations",
+      "conclusion": "This predicate on vertex maps defines precisely the configuration space on which the original conjecture asserts nonvanishing.",
+      "definitions": "A finite index type enumerates the vertices. Each vertex position is a real triple, represented as a function on three coordinate indices.",
+      "dependencies": "Section Two defines the configuration space, and Corollary Two dot Three establishes equivariance under relabeling.",
+      "hypotheses": "The adjacency condition requires unequal positions at the endpoints of every edge. Nonadjacent vertices may share a position.",
+      "nonvacuity": "Every finite graph admits pairwise distinct positions on a line by assigning each vertex index a distinct real first coordinate.",
+      "quantifiers": "Section Three ranges over every finite undirected simple graph, and Conjecture A ranges over every configuration of each graph.",
+      "scope_and_credit": "Joseph Malkoun defines the graph configuration space in Section Two and uses it for Conjecture A in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph has no directions to evaluate. Coincident nonadjacent vertices create no direction or corresponding denominator.",
+      "clause": "ordered-edges-and-directions",
+      "conclusion": "The normalized direction has length one before its coordinates are embedded into the complex numbers. Reversing the dart negates it.",
+      "definitions": "A dart is a pair with adjacent endpoints. Reversal swaps the endpoints, and the direction is the terminal position minus the initial position, divided by its Euclidean norm.",
+      "dependencies": "Equation Four and page four give the direction convention and the ordered edge set. Lean supplies both endpoints to the symmetry proof.",
+      "hypotheses": "The adjacency premise makes the displacement a nonzero real triple. Symmetry of adjacency makes the swapped pair a dart.",
+      "nonvacuity": "For every dart of an allowed configuration, the norm is positive and the direction is defined by ordinary division.",
+      "quantifiers": "Each ordered adjacent pair contributes one direction. Every undirected edge occurs in both orders.",
+      "scope_and_credit": "These are Malkoun’s ordered edges and directions. The endpoint pair and normalized direction in the conjecture retain their original meaning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an edgeless graph the spinor family is uniquely empty. On an edge the spinor for the opposite direction belongs to the opposite eigenspace.",
+      "clause": "unit-pauli-spinors",
+      "conclusion": "The equations constrain each spinor to be a nonzero unit eigenvector of the required Pauli matrix with eigenvalue one.",
+      "definitions": "The squared norm is the sum of two squared moduli. The two Lean equations are the rows of the Pauli eigenvector equation.",
+      "dependencies": "Equations One through Five supply the Pauli matrices, the unit direction and the eigenvector condition that Lean expands in coordinates.",
+      "hypotheses": "The spinor has norm one and the eigenvalue is positive one. The upper off-diagonal imaginary term is negative and its lower conjugate is positive.",
+      "nonvacuity": "A unit direction gives a Hermitian matrix with eigenvalues plus and minus one, allowing a unit positive one eigenvector for each dart.",
+      "quantifiers": "The universal spinor quantifier ranges over families indexed by the darts, and the premise applies to every member of the family.",
+      "scope_and_credit": "The spinor condition is the one used in Malkoun’s definition of graph amplitude, with all allowed phase choices represented.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty dart set the permutation group contains just the identity, and the empty contraction product is one.",
+      "clause": "edge-contraction-sum",
+      "conclusion": "Expanding the linear contractions on the group algebra sum gives the numerator, with coefficient one for each permutation.",
+      "definitions": "The permutation filter selects the full source preserving group. The alternating pairing is the determinant of two complex coordinate pairs.",
+      "dependencies": "Page four gives the right action by permutation images. Equations Seven, Nine and Thirteen give the pairing, sum and contraction.",
+      "hypotheses": "For each chosen dart, the two spinors in a term are indexed by the images of that dart and of its reversal under the same permutation.",
+      "nonvacuity": "The identity always satisfies the source condition. Each undirected edge has distinct endpoints, so one of its two directions is increasing.",
+      "quantifiers": "The sum runs over all permutations preserving every dart’s initial vertex. Each product runs over one orientation of every edge.",
+      "scope_and_credit": "The finite sum represents Malkoun’s contraction definition for every finite simple graph covered by Conjecture A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is one. Every edge contributes one nonzero factor by orthogonality of its two unit spinors.",
+      "clause": "normalization-and-choice",
+      "conclusion": "Reversing a chosen orientation flips both signs. Phase changes multiply both products by the same scalar because each permutation uses each dart once.",
+      "definitions": "The denominator multiplies the alternating pairings of each selected dart spinor with its reverse. Lean selects the increasing darts.",
+      "dependencies": "Equation Eight gives the normalization, and the orientation argument for Equation Thirteen permits the fixed selection in Lean.",
+      "hypotheses": "Each denominator factor uses two unit eigenvectors in opposite eigenspaces of the same Hermitian Pauli matrix.",
+      "nonvacuity": "Orthogonal nonzero vectors in complex dimension two are linearly independent, which makes their alternating pairing nonzero.",
+      "quantifiers": "The denominator contracts a pair for each undirected edge, using the same representative darts as the numerator.",
+      "scope_and_credit": "Choice independence justifies the orientation and spinor choices used to represent the single complex amplitude in Malkoun’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no edges the amplitude is one. For disconnected graphs Proposition Two dot Eight gives the product of the component amplitudes.",
+      "clause": "amplitude-nonvanishing",
+      "conclusion": "The complex amplitude is nonzero at every permitted input. The direction of the Lean proposition is the affirmative assertion of Conjecture A.",
+      "definitions": "The amplitude in the conclusion is the normalized complex quotient of the pairing sum and the unpermuted pairing product.",
+      "dependencies": "Section Three on page eight supplies the conjecture. Section Two supplies the amplitude, source permutations, phase and orientation facts.",
+      "hypotheses": "Only adjacent positions must be unequal. The spinor premises hold at every dart. The graph may be disconnected.",
+      "nonvacuity": "Allowed placements exist for every graph and allowed spinors exist for every such placement. Choice independence identifies the resulting number.",
+      "quantifiers": "The outer binders range over all finite sizes, graphs and vertex maps. The inner binder ranges over every choice of edge spinors.",
+      "scope_and_credit": "Joseph Malkoun posed the full graph assertion. The complete graph case recovers Michael Atiyah’s first conjecture. The modulus and real part bounds are separate questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83724250a74f3425a52eb71227bd6dd8949dc325bb9d6e43ce457595eb0c8b2d",
+  "repository": "lean4human/L4H-20261212-013735-E14D-FiniteGraphAmplitudesNeverVanish",
+  "reviewer_operation": "site-review-h8j6PhGxetRh0b-HqEyYPViUh6ovXJ1H504uF040mwU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit follows Conjecture A on page eight and the definitions in Section Two. The graph and configuration quantifiers, the two edge directions, the Pauli spinor equations, the source preserving permutation sum, the alternating pairings and normalization, and the nonzero conclusion have corresponding fragments in the frozen target. Relabeling, phase and orientation independence account for the finite indexing and choices. The mathematical domain includes disconnected and edgeless graphs.",
+  "source_digest": "511fe009cde9998d32d093f330cb09029c303af64493230bd146daeb27eaa751",
+  "target_id": "proposition"
+}
