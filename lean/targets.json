@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013735-E14D-FiniteGraphAmplitudesNeverVanish",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove Malkoun’s Conjecture A. For every finite undirected simple graph $G=(V,E)$ and every configuration $x\\in C_G(\\mathbb R^3)$, the graph amplitude satisfies\n$$A_G(x)\\ne 0.$$",
+          "title": "Malkoun’s nonvanishing conjecture for finite graph amplitudes",
+          "value": "The conjecture extends Atiyah’s question for configurations of distinct points to a graph dependent amplitude on configurations where adjacency governs which points must be distinct."
+        },
+        "zh": {
+          "statement": "证明或否证 Malkoun 的猜想 A。对每个有限无向简单图 $G=(V,E)$ 及每个构型 $x\\in C_G(\\mathbb R^3)$，其图振幅满足\n$$A_G(x)\\ne 0.$$",
+          "title": "Malkoun 的有限图振幅处处非零猜想",
+          "value": "该猜想将 Atiyah 对互异点构型的提问推广到由图决定的振幅，其中顶点的邻接关系决定哪些点必须互异。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Joseph Malkoun"
+        ],
+        "locator": "Section Three, page eight, Conjecture A. Section Two, pages three through six, defines the configuration space and the graph amplitude.",
+        "path": "README.md",
+        "prior_credit": "Joseph Malkoun formulates the graph conjecture. The complete graph case specializes to Michael Atiyah’s linear independence conjecture for configurations of points, identified as Conjecture One in the paper.",
+        "revision": "d62ec6711b270aabdf35f17756736e7be9496637",
+        "sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777"
+      },
+      "state": "preparing",
+      "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
+    }
+  }
 }
