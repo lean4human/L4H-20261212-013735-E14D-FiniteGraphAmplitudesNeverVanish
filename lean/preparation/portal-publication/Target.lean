@@ -6,7 +6,8 @@ def wishpool_target_prop : Prop := by
     ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (x : Fin n → Fin 3 → ℝ),
       (∀ i j, G.Adj i j → x i ≠ x j) →
       let Dart := {e : Fin n × Fin n // G.Adj e.1 e.2}
-      let reverse : Dart → Dart := fun e => ⟨(e.val.2, e.val.1), G.symm.symm e.property⟩
+      let reverse : Dart → Dart := fun e =>
+        ⟨(e.val.2, e.val.1), G.symm.symm e.val.1 e.val.2 e.property⟩
       let orientedEdges : Finset Dart :=
         Finset.univ.filter fun e => e.val.1 < e.val.2
       let sourcePermutations : Finset (Equiv.Perm Dart) :=

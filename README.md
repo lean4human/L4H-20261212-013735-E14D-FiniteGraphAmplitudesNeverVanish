@@ -42,7 +42,7 @@ Location: Section Three, page eight, Conjecture A. Section Two, pages three thro
 
 Joseph Malkoun formulates the graph conjecture. The complete graph case specializes to Michael Atiyah’s linear independence conjecture for configurations of points, identified as Conjecture One in the paper.
 
-Previous manuscript commit: `d62ec6711b270aabdf35f17756736e7be9496637`
+Previous manuscript commit: `98d7d3197cccdec5fbb6fbed9dc2e20e1156256a`
 
 ## 中文题面
 
