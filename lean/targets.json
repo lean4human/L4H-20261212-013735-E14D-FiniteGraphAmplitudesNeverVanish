@@ -31,11 +31,11 @@
         "locator": "Section Three, page eight, Conjecture A. Section Two, pages three through six, defines the configuration space and the graph amplitude.",
         "path": "README.md",
         "prior_credit": "Joseph Malkoun formulates the graph conjecture. The complete graph case specializes to Michael Atiyah’s linear independence conjecture for configurations of points, identified as Conjecture One in the paper.",
-        "revision": "d62ec6711b270aabdf35f17756736e7be9496637",
-        "sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777"
+        "revision": "98d7d3197cccdec5fbb6fbed9dc2e20e1156256a",
+        "sha256": "dd7b910f7367085793a62dcc65ffbafc6032edd19725ef9582945aa8e56b6536"
       },
       "state": "preparing",
-      "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
+      "target_digest": "8a626ad1bf66d53e05a5185ea5c2c9ecf3811e5b4ed972976daf37a79ec77e01"
     }
   }
 }
