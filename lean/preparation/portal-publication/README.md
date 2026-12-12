@@ -41,3 +41,18 @@ The portal freezes the statement below and registers the exact [Lean target](../
     {\displaystyle\prod_{e\in\Delta}\omega(\psi_e,\psi_{\bar e})}.
     $$
     The two spinors on an edge are orthogonal because their directions are opposite, so every denominator factor is nonzero. The quotient is independent of the spinor phases and the chosen orientations.
+
+## Source attribution
+
+Authors: Joseph Malkoun
+
+Location: Section Three, page eight, Conjecture A. Section Two, pages three through six, defines the configuration space and the graph amplitude.
+
+Joseph Malkoun formulates the graph conjecture. The complete graph case specializes to Michael Atiyah’s linear independence conjecture for configurations of points, identified as Conjecture One in the paper.
+
+Previous manuscript commit: `d62ec6711b270aabdf35f17756736e7be9496637`
+
+## 中文题面
+
+证明或否证 Malkoun 的猜想 A。对每个有限无向简单图 $G=(V,E)$ 及每个构型 $x\in C_G(\mathbb R^3)$，其图振幅满足
+$$A_G(x)\ne 0.$$
