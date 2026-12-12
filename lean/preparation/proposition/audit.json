@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There are no positional restrictions for edgeless graphs. Disconnected components and isolated vertices are allowed by both the definition and the target.",
+      "clause": "configurations",
+      "conclusion": "This premise selects precisely the configuration space in Section Two and supplies the domain on which the nonvanishing assertion is evaluated.",
+      "definitions": "The vertices of an arbitrary finite graph can be enumerated, and the adjacency relation of a Lean simple graph is symmetric and irreflexive.",
+      "dependencies": "Transport under a finite vertex enumeration preserves adjacency and the configuration condition, and Equation Sixteen describes equivariance of the amplitude under relabeling.",
+      "hypotheses": "For each adjacent pair the two real triples must be unequal. Distinct nonadjacent vertices are permitted to occupy the same point.",
+      "nonvacuity": "Distinct real triples can be assigned to every vertex by placing its numerical label in the first coordinate and using zero in the other two.",
+      "quantifiers": "The outer quantifiers range over all natural vertex counts, all simple graphs on each finite index set, and all maps from that set to real triples.",
+      "scope_and_credit": "The finite graph and configuration space are those introduced by Joseph Malkoun in Section Two, pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A loop never creates an ordered edge. No direction is computed for coincident nonadjacent vertices, or at an isolated vertex.",
+      "clause": "ordered-edges-and-directions",
+      "conclusion": "The three normalized coordinates have Euclidean norm one and reverse sign when the source and terminal vertices are exchanged.",
+      "definitions": "The ordered edge subtype realizes the paper’s ordered edge set. The direction divides the terminal position minus the source position by the square root of the sum of the three squared differences.",
+      "dependencies": "Symmetry of adjacency gives the reverse ordered edge. The real normalized coordinates are cast to the complex numbers for multiplication with spinor coordinates.",
+      "hypotheses": "Adjacency gives unequal triples, so at least one displacement coordinate is nonzero and its real Euclidean norm is positive.",
+      "nonvacuity": "The unit direction is defined for every ordered adjacent pair because the positive Euclidean norm makes the normalization division valid.",
+      "quantifiers": "The direction is computed for each ordered adjacent vertex pair, so an undirected edge contributes both ordered directions.",
+      "scope_and_credit": "This is Malkoun’s ordered edge set on page four and the direction in Equation Four on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both equations still apply when individual coordinates are zero, and for an empty ordered edge set the condition holds for the unique empty assignment.",
+      "clause": "unit-pauli-spinors",
+      "conclusion": "The right hand sides are the two original spinor coordinates in order, so the spinor is a normalized eigenvector with eigenvalue positive one.",
+      "definitions": "The sum of the two complex squared norms gives the squared unit norm. The two scalar equations are the two rows of the Pauli matrix multiplied by the spinor.",
+      "dependencies": "Equations One through Five give the entries and the spectral condition. Reversing the real direction negates the matrix, exchanging its two eigenspaces.",
+      "hypotheses": "The diagonal entries are the third real direction coordinate and its negative. The upper off diagonal entry subtracts the imaginary unit times the second coordinate, and the lower entry adds it.",
+      "nonvacuity": "The Pauli matrix of a unit real direction is Hermitian with eigenvalues positive one and negative one. Its positive one eigenspace supplies a unit vector at every ordered edge.",
+      "quantifiers": "The target ranges over spinor assignments to all ordered edges and requires its three scalar conditions for every ordered edge separately.",
+      "scope_and_credit": "The coordinate expansion preserves the sign convention in Malkoun’s unit eigenvector construction on pages three and four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty ordered edge set the permutation is the identity and each product is empty. For a graph consisting of one edge the source preserving group is also trivial.",
+      "clause": "permutations-and-contraction",
+      "conclusion": "The numerator pairs the spinor indexed by the permuted edge with the spinor indexed by the permuted reverse edge. The denominator pairs the original spinors in the chosen orientation.",
+      "definitions": "The increasing orientation chooses one ordered edge from each reverse pair. Each pairing is the alternating two by two determinant in the original order of the two vectors.",
+      "dependencies": "The paper’s right action places the spinor at the permuted index in each tensor slot. Equations Seven through Nine and Thirteen give the alternating pairing, division, sum and edge contractions.",
+      "hypotheses": "A permutation must preserve each ordered edge’s first endpoint. It may send the reverse ordered edge independently, subject to the same first endpoint restriction.",
+      "nonvacuity": "The identity permutation always preserves sources. The two original vectors paired in each denominator factor are orthogonal unit vectors, so their alternating determinant is nonzero.",
+      "quantifiers": "The numerator sums once over every source preserving permutation and takes one pairing per undirected edge in each summand.",
+      "scope_and_credit": "The quotient expands Malkoun’s tensor contraction definition on pages four through six and preserves its scale, with no division by the size of the permutation group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty product is one. All the cancellation arguments continue to hold when some or all vertices are isolated.",
+      "clause": "normalization-and-choices",
+      "conclusion": "Reversing an orientation changes the sign of both products for that edge. Rephasing the darts multiplies the numerator and denominator by the same product of phases.",
+      "definitions": "The denominator is the product of exactly the same oriented edge pairings as in the identity term of the numerator.",
+      "dependencies": "Every summand uses each spinor once because the index map is a permutation, and the pairing is alternating. These facts justify the choice independence described with Equations Eight and Thirteen.",
+      "hypotheses": "The spinors on the two directions of one edge belong to opposite eigenspaces of the same Hermitian matrix, so their pairing is nonzero.",
+      "nonvacuity": "The spectral condition always has unit solutions on the allowed configurations. A pairing of opposite spinors is the determinant of two independent vectors in a complex plane.",
+      "quantifiers": "The orientation can be chosen once for a given graph, and the statement universally quantifies over all spinor choices meeting the positive one and unit conditions.",
+      "scope_and_credit": "Malkoun’s phase normalization and orientation independence identify the target’s value with the amplitude defined on configuration space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjecture includes edgeless, empty and disconnected graphs. For disconnected graphs the paper’s Proposition Two point Eight factors the amplitude over components.",
+      "clause": "nonvanishing",
+      "conclusion": "The complex amplitude is unequal to zero, with the assertion in the same direction as Conjecture A. Its negation would be the disproof direction.",
+      "definitions": "The complex value in the last line is the normalized amplitude of Section Two, with its choice independent value written in explicit coordinates.",
+      "dependencies": "The assertion is exactly the inequality in the frozen target’s final line once the amplitude quotient is identified with the paper’s Equation Thirteen.",
+      "hypotheses": "The adjacency condition and spinor equations are premises. The proof obligation imposes no connectivity, no pairwise distinctness outside the edge set, and no real part lower bound.",
+      "nonvacuity": "Each finite graph admits allowed configurations and each allowed configuration admits unit Pauli spinor choices. The implication therefore captures nonvanishing rather than an empty domain.",
+      "quantifiers": "For each permitted graph and configuration, the final quantifier ranges over all choices of valid ordered edge spinors.",
+      "scope_and_credit": "Joseph Malkoun states Conjecture A on page eight of the fixed paper. Atiyah’s first conjecture is its complete graph case, and the bounds for stars and short paths are partial results.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58a64bcc04eb3d376524e7d452fc173955665c8b2cb98849b70ea7a350c7326d",
+  "repository": "lean4human/L4H-20261212-013735-E14D-FiniteGraphAmplitudesNeverVanish",
+  "reviewer_operation": "site-review-nS9Go6uDcquJB1BV_u5ryfYNl7L9c2c9oK7VLsFoex4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper first fixes an arbitrary undirected finite simple graph and defines its configurations on page three. Section Two specifies the spinors, the alternating pairing, the source preserving permutation sum and the normalization. Expanding Equation Thirteen gives the frozen quotient. The target has the entire quantifier range and the complex nonvanishing conclusion of Conjecture A on page eight.",
+  "source_digest": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777",
+  "target_id": "proposition"
+}
