@@ -24,6 +24,30 @@
           "value": "该猜想将 Atiyah 对互异点构型的提问推广到由图决定的振幅，其中顶点的邻接关系决定哪些点必须互异。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph and any edgeless graph have the identity permutation on the empty ordered edge set. Both products and the entire amplitude are one. Isolated vertices impose no spinor constraints, and different nonadjacent vertices may coincide.",
+        "correspondence": {
+          "conclusion": "For every such configuration the resulting complex amplitude is nonzero. The universal proposition is the positive assertion of Conjecture A.",
+          "correspondence": "Lean enumerates the finite vertex set and chooses the increasing orientation of each edge. Distributing the linear contractions in Equation Thirteen across the permutation sum in Equation Nine, with the normalization in Equation Eight, yields the finite quotient in the target.",
+          "definitions": "Section Two defines configurations by adjacency, assigns a normalized positive one Pauli eigenvector to each ordered edge, and defines the amplitude by the source preserving permutation sum and alternating edge contractions.",
+          "hypotheses": "Each finite undirected simple graph is allowed, including disconnected graphs. Adjacent vertices have distinct real triples. At every ordered edge the spinor has unit norm and satisfies the positive one eigenvector equation.",
+          "reviewer": "site-review-nS9Go6uDcquJB1BV_u5ryfYNl7L9c2c9oK7VLsFoex4",
+          "scope": "The statement covers Conjecture A for all finite simple graphs. Conjecture B gives a modulus bound, Conjecture C gives a real part bound for trees, and the question on page sixteen gives a real part bound for connected graphs.",
+          "source_statement": "Malkoun’s Conjecture A in Section Three on page eight asks whether the amplitude of each undirected finite simple graph is nowhere zero on its configuration space."
+        },
+        "dependencies": "The target uses Mathlib graph, permutation, finite product, real square root and complex arithmetic definitions. The source definition uses Equations One through Five and Seven through Thirteen. Opposite directions give orthogonal unit eigenvectors and hence nonzero denominator factors.",
+        "domains": "Vertices are enumerated by a finite index type. Positions are real triples and spinors are complex pairs. The amplitude lies in the complex numbers and the norm used in each edge direction is the real Euclidean norm.",
+        "evidence": {
+          "audit_sha256": "99985d9f130d7a55faee110d9a595c57d9bf26266373a8770ebf9efd2510b9da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58a64bcc04eb3d376524e7d452fc173955665c8b2cb98849b70ea7a350c7326d"
+        },
+        "nonvacuity": "For any finite graph, placing the vertices at distinct points on a line gives an allowed configuration. For every allowed configuration each ordered edge has a unit direction and a normalized positive one eigenvector, so the spinor premise is realizable.",
+        "preparer": "site-publication-d62ec6711b270aabdf35f17756736e7be9496637",
+        "reviewer": "site-review-nS9Go6uDcquJB1BV_u5ryfYNl7L9c2c9oK7VLsFoex4",
+        "source_sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777",
+        "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
+      },
       "source": {
         "authors": [
           "Joseph Malkoun"
@@ -34,7 +58,7 @@
         "revision": "d62ec6711b270aabdf35f17756736e7be9496637",
         "sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
     }
   }

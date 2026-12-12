@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove Malkoun’s Conjecture A. For every finite undirected simple graph $G=(V,E)$ and every configuration $x\\in C_G(\\mathbb R^3)$, the graph amplitude satisfies\n$$A_G(x)\\ne 0.$$\n\n## Source or original work\n\nJoseph Malkoun posed Conjecture A in Section Three, page eight, of Finite graphs and configurations of points, arXiv version three, 2026.\n\n## Definitions and assumptions\n\nA configuration is a map $x:V\\to\\mathbb R^3$ with $x(i)\\ne x(j)$ whenever $\\{i,j\\}\\in E$. Nonadjacent vertices may occupy the same point. Write $C_G(\\mathbb R^3)$ for the set of these maps.",
+      "id": "configurations",
+      "lean_fragment": "    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (x : Fin n → Fin 3 → ℝ),\n      (∀ i j, G.Adj i j → x i ≠ x j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $S_G=\\{(i,j):\\{i,j\\}\\in E\\}$ and write $\\bar e=(j,i)$ for the reverse of $e=(i,j)\\in S_G$. For each such $e$, write\n$$\n(a_e,b_e,c_e)=\\frac{x(j)-x(i)}{\\lVert x(j)-x(i)\\rVert_2}.\n$$",
+      "id": "ordered-edges-and-directions",
+      "lean_fragment": "      let Dart := {e : Fin n × Fin n // G.Adj e.1 e.2}\n      let reverse : Dart → Dart := fun e => ⟨(e.val.2, e.val.1), G.symm e.property⟩\n      let orientedEdges : Finset Dart :=\n        Finset.univ.filter fun e => e.val.1 < e.val.2\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter fun σ => ∀ e : Dart, (σ e).val.1 = e.val.1\n      let displacement : Dart → Fin 3 → ℝ := fun e k => x e.val.2 k - x e.val.1 k\n      let direction : Dart → Fin 3 → ℂ := fun e k =>\n        ((displacement e k / Real.sqrt\n          (displacement e 0 ^ 2 + displacement e 1 ^ 2 + displacement e 2 ^ 2) : ℝ) : ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose a unit vector $\\psi_e\\in\\mathbb C^2$ in the positive eigenspace of the Pauli matrix in this direction. Explicitly, with $\\mathrm i^2=-1$, require\n$$\n\\begin{pmatrix}\nc_e & a_e-\\mathrm i b_e\\\\\na_e+\\mathrm i b_e & -c_e\n\\end{pmatrix}\\psi_e=\\psi_e.\n$$",
+      "id": "unit-pauli-spinors",
+      "lean_fragment": "      ∀ ψ : Dart → Fin 2 → ℂ,\n        (∀ e : Dart,\n          Complex.normSq (ψ e 0) + Complex.normSq (ψ e 1) = 1 ∧\n          direction e 2 * ψ e 0 + (direction e 0 - Complex.I * direction e 1) * ψ e 1 =\n            ψ e 0 ∧\n          (direction e 0 + Complex.I * direction e 1) * ψ e 0 - direction e 2 * ψ e 1 =\n            ψ e 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_G$ be the group of permutations of $S_G$ preserving the first vertex of every ordered edge. Choose a set $\\Delta\\subset S_G$ containing exactly one orientation of each undirected edge. With $\\omega(u,w)=u_0w_1-u_1w_0$, the graph amplitude is\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\\prod_{e\\in\\Delta}\n\\omega\\bigl(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)}\\bigr)}\n{\\displaystyle\\prod_{e\\in\\Delta}\\omega(\\psi_e,\\psi_{\\bar e})}.\n$$",
+      "id": "permutations-and-contraction",
+      "lean_fragment": "      let orientedEdges : Finset Dart :=\n        Finset.univ.filter fun e => e.val.1 < e.val.2\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter fun σ => ∀ e : Dart, (σ e).val.1 = e.val.1\n      let displacement : Dart → Fin 3 → ℝ := fun e k => x e.val.2 k - x e.val.1 k\n      let direction : Dart → Fin 3 → ℂ := fun e k =>\n        ((displacement e k / Real.sqrt\n          (displacement e 0 ^ 2 + displacement e 1 ^ 2 + displacement e 2 ^ 2) : ℝ) : ℂ)\n      let omega : (Fin 2 → ℂ) → (Fin 2 → ℂ) → ℂ := fun u w =>\n        u 0 * w 1 - u 1 * w 0\n      let amplitude : (Dart → Fin 2 → ℂ) → ℂ := fun ψ =>\n        (sourcePermutations.sum fun σ =>\n          orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))) /\n        (orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_G$ be the group of permutations of $S_G$ preserving the first vertex of every ordered edge. Choose a set $\\Delta\\subset S_G$ containing exactly one orientation of each undirected edge. With $\\omega(u,w)=u_0w_1-u_1w_0$, the graph amplitude is\n$$\nA_G(x)=\n\\frac{\\displaystyle\\sum_{\\sigma\\in P_G}\\prod_{e\\in\\Delta}\n\\omega\\bigl(\\psi_{\\sigma(e)},\\psi_{\\sigma(\\bar e)}\\bigr)}\n{\\displaystyle\\prod_{e\\in\\Delta}\\omega(\\psi_e,\\psi_{\\bar e})}.\n$$\nThe two spinors on an edge are orthogonal because their directions are opposite, so every denominator factor is nonzero. The quotient is independent of the spinor phases and the chosen orientations.",
+      "id": "normalization-and-choices",
+      "lean_fragment": "      let omega : (Fin 2 → ℂ) → (Fin 2 → ℂ) → ℂ := fun u w =>\n        u 0 * w 1 - u 1 * w 0\n      let amplitude : (Dart → Fin 2 → ℂ) → ℂ := fun ψ =>\n        (sourcePermutations.sum fun σ =>\n          orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))) /\n        (orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e)))\n      ∀ ψ : Dart → Fin 2 → ℂ,\n        (∀ e : Dart,\n          Complex.normSq (ψ e 0) + Complex.normSq (ψ e 1) = 1 ∧\n          direction e 2 * ψ e 0 + (direction e 0 - Complex.I * direction e 1) * ψ e 1 =\n            ψ e 0 ∧\n          (direction e 0 + Complex.I * direction e 1) * ψ e 0 - direction e 2 * ψ e 1 =\n            ψ e 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Malkoun’s Conjecture A. For every finite undirected simple graph $G=(V,E)$ and every configuration $x\\in C_G(\\mathbb R^3)$, the graph amplitude satisfies\n$$A_G(x)\\ne 0.$$",
+      "id": "nonvanishing",
+      "lean_fragment": "      ∀ ψ : Dart → Fin 2 → ℂ,\n        (∀ e : Dart,\n          Complex.normSq (ψ e 0) + Complex.normSq (ψ e 1) = 1 ∧\n          direction e 2 * ψ e 0 + (direction e 0 - Complex.I * direction e 1) * ψ e 1 =\n            ψ e 0 ∧\n          (direction e 0 + Complex.I * direction e 1) * ψ e 0 - direction e 2 * ψ e 1 =\n            ψ e 1) →\n        amplitude ψ ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d62ec6711b270aabdf35f17756736e7be9496637",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every allowed three dimensional configuration of every finite simple graph has nonzero complex amplitude. The amplitude is the sum of edge contractions over permutations that preserve each ordered edge’s source, divided by the original product of edge pairings.",
+      "credit": "Joseph Malkoun proposed the general graph conjecture in Section Three, page eight, of Finite graphs and configurations of points. The complete graph case recovers Michael Atiyah’s first conjecture. Malkoun proves the stronger real part bound for stars and for paths with two through five vertices.",
+      "motivation": "Atiyah asked whether polynomials built from the directions between distinct points are always linearly independent. Malkoun extends that question to configurations whose adjacency graph identifies the pairs that need distinct positions.",
+      "statement": "Prove or disprove Malkoun’s Conjecture A. For every finite undirected simple graph $G=(V,E)$ and every configuration $x\\in C_G(\\mathbb R^3)$, the graph amplitude satisfies\n$$A_G(x)\\ne 0.$$",
+      "title": "Malkoun’s nonvanishing conjecture for finite graph amplitudes"
+    },
+    "zh": {
+      "contribution": "目标询问每个有限简单图的每个允许的三维构型是否都有非零复振幅。振幅由保持有序边起点的置换的逐边缩并之和除以原始边配对的乘积得到。",
+      "credit": "Joseph Malkoun 在《有限图与点的构型》第三节第八页提出一般图的猜想。完全图情形还原 Michael Atiyah 的第一猜想。Malkoun 对星形图及二至五顶点的路径证明了更强的实部下界。",
+      "motivation": "Atiyah 询问由互异点之间的方向构造的多项式是否总是线性无关。Malkoun 将这一问题推广到由图的邻接关系决定哪些顶点位置必须互异的构型。",
+      "statement": "证明或否证 Malkoun 的猜想 A。对每个有限无向简单图 $G=(V,E)$ 及每个构型 $x\\in C_G(\\mathbb R^3)$，其图振幅满足\n$$A_G(x)\\ne 0.$$",
+      "title": "Malkoun 的有限图振幅处处非零猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013735-E14D-FiniteGraphAmplitudesNeverVanish",
+  "review_scope": {
+    "boundary_cases": "The empty graph and any edgeless graph have the identity permutation on the empty ordered edge set. Both products and the entire amplitude are one. Isolated vertices impose no spinor constraints, and different nonadjacent vertices may coincide.",
+    "correspondence": {
+      "conclusion": "For every such configuration the resulting complex amplitude is nonzero. The universal proposition is the positive assertion of Conjecture A.",
+      "correspondence": "Lean enumerates the finite vertex set and chooses the increasing orientation of each edge. Distributing the linear contractions in Equation Thirteen across the permutation sum in Equation Nine, with the normalization in Equation Eight, yields the finite quotient in the target.",
+      "definitions": "Section Two defines configurations by adjacency, assigns a normalized positive one Pauli eigenvector to each ordered edge, and defines the amplitude by the source preserving permutation sum and alternating edge contractions.",
+      "hypotheses": "Each finite undirected simple graph is allowed, including disconnected graphs. Adjacent vertices have distinct real triples. At every ordered edge the spinor has unit norm and satisfies the positive one eigenvector equation.",
+      "reviewer": "site-review-nS9Go6uDcquJB1BV_u5ryfYNl7L9c2c9oK7VLsFoex4",
+      "scope": "The statement covers Conjecture A for all finite simple graphs. Conjecture B gives a modulus bound, Conjecture C gives a real part bound for trees, and the question on page sixteen gives a real part bound for connected graphs.",
+      "source_statement": "Malkoun’s Conjecture A in Section Three on page eight asks whether the amplitude of each undirected finite simple graph is nowhere zero on its configuration space."
+    },
+    "dependencies": "The target uses Mathlib graph, permutation, finite product, real square root and complex arithmetic definitions. The source definition uses Equations One through Five and Seven through Thirteen. Opposite directions give orthogonal unit eigenvectors and hence nonzero denominator factors.",
+    "domains": "Vertices are enumerated by a finite index type. Positions are real triples and spinors are complex pairs. The amplitude lies in the complex numbers and the norm used in each edge direction is the real Euclidean norm.",
+    "nonvacuity": "For any finite graph, placing the vertices at distinct points on a line gives an allowed configuration. For every allowed configuration each ordered edge has a unit direction and a normalized positive one eigenvector, so the spinor premise is realizable.",
+    "preparer": "site-publication-d62ec6711b270aabdf35f17756736e7be9496637",
+    "reviewer": "site-review-nS9Go6uDcquJB1BV_u5ryfYNl7L9c2c9oK7VLsFoex4",
+    "source_sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777",
+    "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph Malkoun"
+    ],
+    "locator": "Section Three, page eight, Conjecture A. Section Two, pages three through six, defines the configuration space and the graph amplitude.",
+    "path": "README.md",
+    "prior_credit": "Joseph Malkoun formulates the graph conjecture. The complete graph case specializes to Michael Atiyah’s linear independence conjecture for configurations of points, identified as Conjecture One in the paper.",
+    "revision": "d62ec6711b270aabdf35f17756736e7be9496637",
+    "sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777"
+  },
+  "source_digest": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777",
+  "sources": {
+    "README.md": {
+      "sha256": "93e493ad0f01dbef00dc78bb87739fe62fabd2c571577aecbde579fabce7f777"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (x : Fin n → Fin 3 → ℝ),\n      (∀ i j, G.Adj i j → x i ≠ x j) →\n      let Dart := {e : Fin n × Fin n // G.Adj e.1 e.2}\n      let reverse : Dart → Dart := fun e => ⟨(e.val.2, e.val.1), G.symm e.property⟩\n      let orientedEdges : Finset Dart :=\n        Finset.univ.filter fun e => e.val.1 < e.val.2\n      let sourcePermutations : Finset (Equiv.Perm Dart) :=\n        Finset.univ.filter fun σ => ∀ e : Dart, (σ e).val.1 = e.val.1\n      let displacement : Dart → Fin 3 → ℝ := fun e k => x e.val.2 k - x e.val.1 k\n      let direction : Dart → Fin 3 → ℂ := fun e k =>\n        ((displacement e k / Real.sqrt\n          (displacement e 0 ^ 2 + displacement e 1 ^ 2 + displacement e 2 ^ 2) : ℝ) : ℂ)\n      let omega : (Fin 2 → ℂ) → (Fin 2 → ℂ) → ℂ := fun u w =>\n        u 0 * w 1 - u 1 * w 0\n      let amplitude : (Dart → Fin 2 → ℂ) → ℂ := fun ψ =>\n        (sourcePermutations.sum fun σ =>\n          orientedEdges.prod fun e => omega (ψ (σ e)) (ψ (σ (reverse e)))) /\n        (orientedEdges.prod fun e => omega (ψ e) (ψ (reverse e)))\n      ∀ ψ : Dart → Fin 2 → ℂ,\n        (∀ e : Dart,\n          Complex.normSq (ψ e 0) + Complex.normSq (ψ e 1) = 1 ∧\n          direction e 2 * ψ e 0 + (direction e 0 - Complex.I * direction e 1) * ψ e 1 =\n            ψ e 0 ∧\n          (direction e 0 + Complex.I * direction e 1) * ψ e 0 - direction e 2 * ψ e 1 =\n            ψ e 1) →\n        amplitude ψ ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "8ae00278437babe910de87aae0ce6278498ee4fcdc6136a20f6e8c8decb14af4"
+  },
+  "target_id": "proposition"
+}
